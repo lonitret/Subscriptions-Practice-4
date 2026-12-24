@@ -1,0 +1,86 @@
+GET /api/subscriptions  401 (expected 401)
+{
+  "message": "Необходим действующий токен входа."
+}
+POST /api/auth/register  201 (expected 201)
+POST /api/auth/login  200 (expected 200)
+POST /api/auth/register  201 (expected 201)
+POST /api/auth/login  200 (expected 200)
+POST /api/subscriptions  201 (expected 201)
+GET /api/subscriptions  200 (expected 200)
+{
+  "id": 2,
+  "name": "Courses",
+  "category": "education",
+  "amount": 100,
+  "period": "monthly",
+  "nextPaymentDate": "2026-12-23",
+  "isActive": true
+}
+PUT /api/subscriptions/2  200 (expected 200)
+{
+  "id": 2,
+  "name": "Courses",
+  "category": "education",
+  "amount": 149.99,
+  "period": "monthly",
+  "nextPaymentDate": "2026-12-23",
+  "isActive": true
+}
+GET /api/subscriptions/2/payments  404 (expected 404)
+{
+  "message": "Подписка не найдена."
+}
+POST /api/subscriptions/2/payments  201 (expected 201)
+{
+  "id": 2,
+  "subscriptionId": 2,
+  "dueDate": "2026-12-23",
+  "paidOn": "2026-12-23",
+  "amount": 149.99,
+  "category": "education"
+}
+POST /api/subscriptions/2/payments  409 (expected 409)
+{
+  "message": "Этот период подписки уже оплачен."
+}
+GET /api/subscriptions/2/payments  200 (expected 200)
+{
+  "id": 2,
+  "subscriptionId": 2,
+  "dueDate": "2026-12-23",
+  "paidOn": "2026-12-23",
+  "amount": 149.99,
+  "category": "education"
+}
+GET /api/reports/expenses?from=2026-12-23&to=2026-12-23  200 (expected 200)
+{
+  "from": "2026-12-23",
+  "to": "2026-12-23",
+  "total": 149.99,
+  "byCategory": [
+    {
+      "category": "entertainment",
+      "amount": 0
+    },
+    {
+      "category": "education",
+      "amount": 149.99
+    },
+    {
+      "category": "other",
+      "amount": 0
+    }
+  ]
+}
+DELETE /api/subscriptions/2  204 (expected 204)
+GET /api/subscriptions  200 (expected 200)
+{
+  "id": 2,
+  "name": "Courses",
+  "category": "education",
+  "amount": 149.99,
+  "period": "monthly",
+  "nextPaymentDate": "2027-01-23",
+  "isActive": false
+}

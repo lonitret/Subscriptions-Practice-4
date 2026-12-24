@@ -1,0 +1,33 @@
+IIS | 127.0.0.1:5197 | SubscriptionsPractice4
+POST /api/auth/register -> 201 (expected 201)
+POST /api/auth/register -> 201 (expected 201)
+POST /api/auth/login -> 200 (expected 200)
+POST /api/auth/login -> 200 (expected 200)
+POST /api/subscriptions -> 201 (expected 201)
+PUT /api/subscriptions/1 -> 200 (expected 200)
+POST /api/subscriptions/1/payments -> 201 (expected 201)
+PASS | Updated price 149.99, education
+POST /api/subscriptions/1/payments -> 409 (expected 409)
+GET /api/subscriptions -> 200 (expected 200)
+PASS | Due date advanced exactly one month
+GET /api/subscriptions/1/payments -> 404 (expected 404)
+DELETE /api/subscriptions/1 -> 404 (expected 404)
+GET /api/reports/expenses?from=2026-12-24&to=2026-12-24 -> 200 (expected 200)
+GET /api/subscriptions -> 200 (expected 200)
+PASS | Second user: empty list and zero expenses
+PUT /api/subscriptions/1 -> 200 (expected 200)
+DELETE /api/subscriptions/1 -> 204 (expected 204)
+DELETE /api/subscriptions/1 -> 204 (expected 204)
+POST /api/subscriptions/1/payments -> 409 (expected 409)
+Restart IIS application pool SubscriptionsPractice4
+POST /api/auth/login -> 200 (expected 200)
+GET /api/subscriptions -> 200 (expected 200)
+GET /api/subscriptions/1/payments -> 200 (expected 200)
+GET /api/reports/expenses?from=2026-12-24&to=2026-12-24 -> 200 (expected 200)
+PASS | After restart: cancelled, current price 300
+PASS | One payment, original amount and category retained
+{"from":"2026-12-24","to":"2026-12-24","total":149.99,"byCategory":[{"category":"entertainment","amount":0},{"category":"education","amount":149.99},{"category":"other","amount":0}]}
+PASS | Expenses 149.99; entertainment 0, education 149.99, other 0
+WP "18564" (applicationPool:SubscriptionsPractice4)
+Restarted
+WP "27976" (applicationPool:SubscriptionsPractice4)
